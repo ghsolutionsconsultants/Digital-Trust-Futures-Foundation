@@ -25,7 +25,9 @@ final file. Contents entries can therefore never drift from the body.
 | `common.py` | Cover, author note, Foundation note, contents table |
 | `refs.py` | The shared reference list, generated from `insights.ts` |
 | `article4.py` | Article 4 |
-| `article5.py` | Article 5 — also generates its web version (see below) |
+| `single_source.py` | Shared renderer for single-source articles: PDF and web export |
+| `article5.py` | Article 5 — content only; rendered by `single_source.py` |
+| `article6.py` | Article 6, the final article — content only; rendered by `single_source.py` |
 | `perspective_cross_border_identity.py` | DTFF perspective on cross-border identity |
 
 ## Why `fonts.py` exists
@@ -40,11 +42,12 @@ finishes.
 
 ## Single-source articles (article 5 onward)
 
-`article5.py` holds its content once, as structured blocks in the same schema
-as `insights.ts`. It renders the PDF from them, and
+`article5.py` and `article6.py` hold their content once, as structured blocks
+in the same schema as `insights.ts`, and hand it to `single_source.py`, which
+renders the PDF and, with
 
 ```bash
-python3 _src/papers/article5.py --web
+python3 _src/papers/article6.py --web
 ```
 
 prints the TypeScript for the web article, which is pasted into `insights.ts`

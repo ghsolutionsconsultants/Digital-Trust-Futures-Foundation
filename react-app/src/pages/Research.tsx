@@ -21,6 +21,7 @@ const RESOURCES: Resource[] = [
   { title: 'Sovereignty by Design', rtype: 'Policy paper', tags: 'dpi policy identity payments opensource', desc: 'Article 4 of the Digital Sovereignty in Practice series. A six-layer architecture for sovereignty-aware DPI — governance, trust, data protection, platform security, operations and ecosystem — with a phased 36-month roadmap and a model for regional shared capability without surrendered accountability.', status: 'live', div: 'Policy and Evidence Centre', href: '/research/sovereignty-by-design' },
   { title: 'Making Digital Identity Work Across Borders', rtype: 'Perspective', tags: 'identity dpi policy citizen rights', desc: 'A Foundation perspective on cross-border digital identity: why a working interface is not permission to rely on a foreign credential, how to start from a few useful services, and what has to be settled — assurance equivalence, liability, inclusion and recourse — before live reliance begins.', status: 'live', div: 'DPI Trust Lab', href: '/research/making-digital-identity-work-across-borders' },
   { title: 'The Localisation Trap', rtype: 'Policy paper', tags: 'dpi policy identity payments citizen', desc: 'Article 5 of the Digital Sovereignty in Practice series. Why hosting data in-country does not by itself put it beyond foreign reach, how key custody and independent logging turn data protection law into enforceable control, and a four-tier decision path for procurement.', status: 'live', div: 'Policy and Evidence Centre', href: '/research/the-localisation-trap' },
+  { title: 'Open Source Is a Strong Start', rtype: 'Policy paper', tags: 'dpi policy opensource identity payments', desc: 'Article 6, the final article of the Digital Sovereignty in Practice series. Why open-source digital public goods settle the architectural dimension of sovereignty but not the other four, how smaller countries can pool capacity, and the key custody, supply chain and assurance controls that make sovereignty technically true.', status: 'live', div: 'Open Digital Commons', href: '/research/open-source-is-a-strong-start' },
   { title: 'DPI Security Assurance Framework and maturity model', rtype: 'Framework', tags: 'dpi ai identity payments', desc: "The Foundation's core assurance method: a maturity model and structured review approach for citizen-facing digital public infrastructure.", status: 'development', div: 'Assurance Lab' },
   { title: 'DPI Trust Assessment Toolkit', rtype: 'Toolkit', tags: 'dpi identity payments', desc: 'A practical toolkit for conducting a DPI trust readiness assessment, including scoping, evidence requests, interview guides and scoring.', status: 'development', div: 'DPI Trust Lab' },
   { title: 'Open-Source Project Security Baseline', rtype: 'Baseline', tags: 'opensource', desc: 'A minimum security baseline for public-interest open-source projects: repository hardening, release integrity, dependency handling and disclosure readiness.', status: 'development', div: 'Open Digital Commons' },
@@ -84,9 +85,12 @@ export default function Research() {
             <p className="eyebrow eyebrow--teal">Insight papers</p>
             <h2 className="balance">{SERIES_NAME}, and other perspectives</h2>
             <p style={{ maxWidth: '66ch' }}>
-              {SERIES_SUB}. {SERIES_ARTICLES.length} of {SERIES_LENGTH} articles are published and
-              readable in full on this site, alongside standalone Foundation perspectives on related
-              questions. Every piece is a web page first; a formatted PDF is offered on each one.
+              {SERIES_SUB}.{' '}
+              {SERIES_ARTICLES.length === SERIES_LENGTH
+                ? `All ${SERIES_LENGTH} articles are published and readable in full on this site`
+                : `${SERIES_ARTICLES.length} of ${SERIES_LENGTH} articles are published and readable in full on this site`},
+              alongside standalone Foundation perspectives on related questions. Every piece is a web page
+              first; a formatted PDF is offered on each one.
             </p>
           </div>
 

@@ -45,6 +45,7 @@ const ROUTES = ['/','/about','/human-rights','/civil-society','/children-young-p
   '/research/digital-sovereignty-starts-with-control','/research/the-cost-of-illusory-sovereignty',
   '/research/cyberwar-makes-sovereignty-non-negotiable','/research/sovereignty-by-design',
   '/research/making-digital-identity-work-across-borders','/research/the-localisation-trap',
+  '/research/open-source-is-a-strong-start',
   '/legal/privacy','/legal/cookies','/legal/terms','/legal/safeguarding','/thank-you'];
 
 const results = [];
@@ -217,7 +218,7 @@ check('no JavaScript errors or failed requests', errorRoutes === 0, `${errorRout
       pdf: c.querySelector('.insight-card__pdf')?.getAttribute('href'),
     })));
     check('research page links to every published article',
-      cards.length === 6 && cards.every(c => c.read?.startsWith('/research/')),
+      cards.length === 7 && cards.every(c => c.read?.startsWith('/research/')),
       cards.map(c => c.read).join(' '));
 
     const pdfs = await Promise.all(cards.map(c => c.pdf ? fetch(B + c.pdf).then(r => r.status) : 0));
@@ -238,9 +239,10 @@ check('no JavaScript errors or failed requests', errorRoutes === 0, `${errorRout
       refs ? `${refs.groups} groups, ${refs.entries} entries` : 'section missing');
   }
 
-  // Article 5 carries figures and a key-figures strip, which nothing else does.
-  {
-    await page.goto(B + '/research/the-localisation-trap', { waitUntil: 'networkidle0' });
+  // Articles 5 and 6 carry figures and a key-figures strip.
+  for (const [route, label, want] of [['/research/the-localisation-trap', 'article 5', 8],
+                                      ['/research/open-source-is-a-strong-start', 'article 6', 6]]) {
+    await page.goto(B + route, { waitUntil: 'networkidle0' });
     await new Promise(r => setTimeout(r, 700));
     const figs = await page.evaluate(async () => {
       const imgs = [...document.querySelectorAll('.paper-figure img')];
@@ -252,9 +254,9 @@ check('no JavaScript errors or failed requests', errorRoutes === 0, `${errorRout
     });
     const unsized = await page.evaluate(() =>
       [...document.querySelectorAll('main img')].filter(i => !i.getAttribute('width') || !i.getAttribute('height')).map(i => i.getAttribute('src')));
-    check('every content image reserves its space before loading', unsized.length === 0, unsized.join(', '));
-    check('article 5 renders all eight figures, loaded and described',
-      figs.count === 8 && figs.loaded === 8 && figs.alts === 8 && figs.stats === 4,
+    check(`${label}: every content image reserves its space before loading`, unsized.length === 0, unsized.join(', '));
+    check(`${label} renders all ${want} figures, loaded and described`,
+      figs.count === want && figs.loaded === want && figs.alts === want && figs.stats === 4,
       `${figs.loaded}/${figs.count} loaded, ${figs.alts} with alt text, ${figs.stats} key figures`);
   }
 
